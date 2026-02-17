@@ -3,15 +3,13 @@ Abstract base class for chat export parsers.
 
 All parsers implement this interface to normalize different chat platform
 export formats into the Entrain data model.
-
-See ARCHITECTURE.md Section 4.1 for specification.
 """
 
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from pathlib import Path
-from entrain.models import Corpus
+from typing import List, Optional
 
 
 class BaseParser(ABC):
@@ -37,7 +35,7 @@ class BaseParser(ABC):
         pass
 
     @abstractmethod
-    def parse(self, path: Path) -> Corpus:
+    def parse(self, path: Path) -> 'Corpus':
         """
         Parse the export file into an Entrain Corpus.
 
@@ -77,13 +75,13 @@ class ParserRegistry:
     """
 
     def __init__(self):
-        self._parsers: list[BaseParser] = []
+        self._parsers: List[BaseParser] = []
 
     def register(self, parser: BaseParser) -> None:
         """Register a parser instance."""
         self._parsers.append(parser)
 
-    def find_parser(self, path: Path) -> BaseParser | None:
+    def find_parser(self, path: Path) -> Optional[BaseParser]:
         """
         Find a parser that can handle the given file.
 
@@ -98,7 +96,7 @@ class ParserRegistry:
                 return parser
         return None
 
-    def parse_auto(self, path: Path) -> Corpus:
+    def parse_auto(self, path: Path) -> 'Corpus':
         """
         Auto-detect format and parse.
 

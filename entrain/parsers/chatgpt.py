@@ -2,12 +2,6 @@
 ChatGPT export format parser.
 
 Parses ChatGPT conversation exports (conversations.json) into Entrain data model.
-
-See ARCHITECTURE.md Section 4.2 for format specification.
-
-References:
-    - ChatGPT exports contain conversations.json with nested message trees
-    - Each message has author.role, content.parts, create_time, metadata
 """
 
 from __future__ import annotations
@@ -16,10 +10,10 @@ import json
 import zipfile
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, List, Dict, Optional
 
-from entrain.models import Conversation, Corpus, InteractionEvent
-from entrain.parsers.base import BaseParser
+from ..models import Conversation, Corpus, Message
+from .base import BaseParser
 
 
 class ChatGPTParser(BaseParser):
@@ -87,7 +81,7 @@ class ChatGPTParser(BaseParser):
         for conv_data in json_data:
             try:
                 conversation = self._parse_conversation(conv_data)
-                if conversation and conversation.events:  # Only include non-empty
+                if conversation and conversation.messages:  # Only include non-empty
                     conversations.append(conversation)
             except Exception as e:
                 # Log warning but continue parsing other conversations
@@ -103,7 +97,7 @@ class ChatGPTParser(BaseParser):
             with zf.open("conversations.json") as f:
                 return json.load(f)
 
-    def _parse_conversation(self, conv_data: dict) -> Conversation | None:
+    def _parse_conversation(self, conv_data: dict) -> Optional[Conversation]:
         """Parse a single conversation from JSON structure."""
         conv_id = conv_data.get("id", "unknown")
         title = conv_data.get("title", "Untitled")
@@ -118,7 +112,7 @@ class ChatGPTParser(BaseParser):
         }
 
         # Parse message tree - ChatGPT uses a tree structure with "mapping"
-        events = []
+        messages = []
         mapping = conv_data.get("mapping", {})
 
         # Find the conversation root and traverse in chronological order
@@ -163,28 +157,28 @@ class ChatGPTParser(BaseParser):
             model_slug = msg_metadata.get("model_slug", "")
             finish_reason = msg_metadata.get("finish_details", {}).get("type", "")
 
-            event = InteractionEvent(
-                id=msg_id or f"{conv_id}_{len(events)}",
+            msg = Message(
+                id=msg_id or f"{conv_id}_{len(messages)}",
                 conversation_id=conv_id,
                 timestamp=timestamp,
                 role=role,
-                text_content=text_content,
+                content=text_content,
                 metadata={
                     "model": model_slug,
                     "finish_reason": finish_reason,
                     "author_name": author.get("name"),
                 },
             )
-            events.append(event)
+            messages.append(msg)
 
         # Sort by timestamp to ensure chronological order
-        events.sort(key=lambda e: e.timestamp)
+        messages.sort(key=lambda m: m.timestamp)
 
         return Conversation(
-            id=conv_id, source=self.source_name, events=events, metadata=metadata
+            id=conv_id, source=self.source_name, messages=messages, metadata=metadata
         )
 
-    def _flatten_message_tree(self, mapping: dict) -> list[dict]:
+    def _flatten_message_tree(self, mapping: dict) -> List[dict]:
         """
         Flatten ChatGPT's message tree structure into chronological list.
 

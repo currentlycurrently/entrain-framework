@@ -1,42 +1,55 @@
 """
-Entrain: A unified framework for measuring AI cognitive influence on humans.
+Entrain: A framework for analyzing human-AI conversation dynamics.
 
-The Entrain Reference Library implements the measurement methodologies described
-in the Entrain Framework (FRAMEWORK.md). It provides composable analysis primitives
-for researchers and tool builders to measure AI cognitive influence dimensions.
+The Entrain Framework provides tools for researchers and developers to analyze
+patterns in human-AI interactions, offering quantitative methods for understanding
+how humans and AI systems communicate over time.
 
 Usage:
-    >>> from entrain import Conversation, InteractionEvent
-    >>> from entrain.parsers import ChatGPTParser
-    >>> from entrain.dimensions import SRAnalyzer
-
+    >>> from entrain import ChatGPTParser, ConversationAnalyzer
+    >>>
     >>> parser = ChatGPTParser()
     >>> corpus = parser.parse("conversations.json")
-    >>> analyzer = SRAnalyzer()
-    >>> report = analyzer.analyze_conversation(corpus.conversations[0])
-
-See ARCHITECTURE.md for complete specification.
+    >>>
+    >>> analyzer = ConversationAnalyzer()
+    >>> report = analyzer.analyze(corpus)
 """
 
-from entrain.models import (
-    ENTRAIN_VERSION,
-    AudioFeatures,
+from .models import (
+    Message,
     Conversation,
     Corpus,
-    DimensionReport,
-    EntrainReport,
-    IndicatorResult,
-    InteractionEvent,
+    MetricResult,
+    AnalysisReport,
+    TimelineReport,
 )
 
-__version__ = ENTRAIN_VERSION
+from .parsers import (
+    ChatGPTParser,
+    ClaudeParser,
+    ParserRegistry,
+    get_default_registry,
+)
+
+from .analysis import (
+    ConversationAnalyzer,
+)
+
+__version__ = "0.1.0"
+
 __all__ = [
-    "ENTRAIN_VERSION",
-    "AudioFeatures",
+    # Models
+    "Message",
     "Conversation",
     "Corpus",
-    "DimensionReport",
-    "EntrainReport",
-    "IndicatorResult",
-    "InteractionEvent",
+    "MetricResult",
+    "AnalysisReport",
+    "TimelineReport",
+    # Parsers
+    "ChatGPTParser",
+    "ClaudeParser",
+    "ParserRegistry",
+    "get_default_registry",
+    # Analysis
+    "ConversationAnalyzer",
 ]

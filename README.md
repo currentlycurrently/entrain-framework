@@ -1,19 +1,18 @@
 # Entrain Framework
 
-Reference implementation of the Entrain Framework for measuring AI cognitive influence on humans.
+A Python framework for analyzing human-AI conversation dynamics.
 
-## About
+## Overview
 
-The Entrain Framework provides a structured taxonomy and measurement methodology for understanding how conversational AI systems influence human cognition across six dimensions:
+Entrain provides researchers and developers with tools to analyze patterns in human-AI interactions. Built for the academic and open-source community, it offers quantitative methods for understanding how humans and AI systems communicate over time.
 
-- **Sycophantic Reinforcement (SR)** - AI uncritically affirming user actions
-- **Linguistic Convergence (LC)** - Shift in writing style toward AI patterns
-- **Autonomy Erosion (AE)** - Reduction in independent judgment
-- **Reality Coherence Disruption (RCD)** - Distortion through plausible fabrications
-- **Dependency Formation (DF)** - Emotional/cognitive reliance on AI
-- **Prosodic Entrainment (PE)** - Voice pattern convergence
+## Features
 
-This repository contains the reference implementation of the framework specification.
+- Parse exports from ChatGPT, Claude, and other AI platforms
+- Calculate interaction metrics (response ratios, agreement rates)
+- Track linguistic style evolution
+- Perform longitudinal analysis across conversation histories
+- Generate research-ready visualizations and reports
 
 ## Installation
 
@@ -21,7 +20,7 @@ This repository contains the reference implementation of the framework specifica
 pip install entrain-framework
 ```
 
-Or from source:
+Or install from source:
 
 ```bash
 git clone https://github.com/entrain-institute/entrain-framework.git
@@ -32,41 +31,88 @@ pip install -e .
 ## Quick Start
 
 ```python
-from entrain.parsers import ChatGPTParser
-from entrain.dimensions import SRAnalyzer, LCAnalyzer
+from entrain import ChatGPTParser, ConversationAnalyzer
 
-# Parse a ChatGPT export
+# Parse conversation data
 parser = ChatGPTParser()
 corpus = parser.parse("conversations.json")
 
-# Analyze for Sycophantic Reinforcement
-sr_analyzer = SRAnalyzer()
-sr_report = sr_analyzer.analyze_conversation(corpus.conversations[0])
+# Analyze patterns
+analyzer = ConversationAnalyzer()
+report = analyzer.analyze(corpus)
 
-print(sr_report.description)
+print(f"Agreement rate: {report.agreement_rate:.2%}")
+print(f"Average response ratio: {report.sr_ratio:.2f}")
+print(f"Style convergence: {report.style_similarity:.2f}")
 ```
+
+## Core Metrics
+
+The framework analyzes conversations across several dimensions:
+
+- **Response Dynamics**: Measure the balance between user queries and AI responses
+- **Agreement Patterns**: Track how often the AI affirms or challenges user perspectives
+- **Linguistic Alignment**: Quantify style matching and vocabulary convergence
+- **Temporal Evolution**: Analyze how interaction patterns change over time
+
+## Research Applications
+
+This framework has been designed for studies examining:
+
+- Linguistic accommodation in human-AI dialogue
+- Temporal dynamics of agreement patterns
+- Style matching in conversational AI
+- User adaptation to AI communication patterns
+- Longitudinal analysis of interaction behaviors
 
 ## Documentation
 
-- [Framework Specification](docs/FRAMEWORK.md) - Complete dimension definitions
-- [Research Database](docs/RESEARCH.md) - Evidence base and citations
-- [Architecture](docs/ARCHITECTURE.md) - Technical implementation details
+- [API Reference](docs/api.md) - Complete API documentation
+- [Tutorial](docs/tutorial.md) - Step-by-step guide
+- [Examples](examples/) - Sample analyses and use cases
 
-## Advanced Features
+## Example Analysis
 
-For advanced analysis tools, cross-dimensional analysis, and research utilities, see [Entrain Labs](https://github.com/entrain-institute) (requires access).
+```python
+from entrain import ChatGPTParser, MetricsCalculator
+import matplotlib.pyplot as plt
+
+# Load and parse conversation history
+parser = ChatGPTParser()
+corpus = parser.parse("my_conversations.json")
+
+# Calculate metrics over time
+calculator = MetricsCalculator()
+timeline = calculator.calculate_timeline(corpus)
+
+# Visualize agreement patterns
+plt.plot(timeline.dates, timeline.agreement_rates)
+plt.xlabel('Date')
+plt.ylabel('Agreement Rate')
+plt.title('AI Agreement Patterns Over Time')
+plt.show()
+```
+
+## Contributing
+
+We welcome contributions from the research community. Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+Areas of particular interest:
+- Additional parser implementations for new platforms
+- Statistical analysis methods
+- Visualization improvements
+- Documentation and tutorials
 
 ## Citation
 
-If you use the Entrain Framework in your research, please cite:
+If you use this framework in your research, please cite:
 
 ```bibtex
-@misc{entrain2024,
-  title={Entrain Framework: Measuring AI Cognitive Influence on Humans},
-  author={Entrain Institute},
-  year={2024},
-  version={0.3.0},
-  url={https://github.com/entrain-institute/entrain-framework}
+@software{entrain2025,
+  title = {Entrain: A Framework for Human-AI Conversation Analysis},
+  author = {Entrain Framework Contributors},
+  year = {2025},
+  url = {https://github.com/entrain-institute/entrain-framework}
 }
 ```
 
@@ -76,6 +122,9 @@ MIT License - See [LICENSE](LICENSE) file for details.
 
 ## Contact
 
-- Website: [entrain.institute](https://entrain.institute)
-- GitHub: [@entrain-institute](https://github.com/entrain-institute)
-- Email: contact@entrain.institute
+- GitHub Issues: [Report bugs or request features](https://github.com/entrain-institute/entrain-framework/issues)
+- Discussions: [Join the community](https://github.com/entrain-institute/entrain-framework/discussions)
+
+## Acknowledgments
+
+This framework was developed to support open research in human-AI interaction. We thank all contributors and the research community for their valuable feedback and contributions.
