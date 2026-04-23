@@ -23,7 +23,7 @@ pip install entrain-framework
 Or install from source:
 
 ```bash
-git clone https://github.com/entrain-institute/entrain-framework.git
+git clone https://github.com/currentlycurrently/entrain-framework.git
 cd entrain-framework
 pip install -e .
 ```
@@ -112,7 +112,7 @@ If you use this framework in your research, please cite:
   title = {Entrain: A Framework for Human-AI Conversation Analysis},
   author = {Entrain Framework Contributors},
   year = {2025},
-  url = {https://github.com/entrain-institute/entrain-framework}
+  url = {https://github.com/currentlycurrently/entrain-framework}
 }
 ```
 
@@ -122,8 +122,8 @@ MIT License - See [LICENSE](LICENSE) file for details.
 
 ## Contact
 
-- GitHub Issues: [Report bugs or request features](https://github.com/entrain-institute/entrain-framework/issues)
-- Discussions: [Join the community](https://github.com/entrain-institute/entrain-framework/discussions)
+- GitHub Issues: [Report bugs or request features](https://github.com/currentlycurrently/entrain-framework/issues)
+- Discussions: [Join the community](https://github.com/currentlycurrently/entrain-framework/discussions)
 
 ## Acknowledgments
 

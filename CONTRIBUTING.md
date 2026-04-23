@@ -6,13 +6,13 @@ We welcome contributions from the research and developer community! This documen
 
 ### Reporting Issues
 
-- Use [GitHub Issues](https://github.com/entrain-institute/entrain-framework/issues) to report bugs
+- Use [GitHub Issues](https://github.com/currentlycurrently/entrain-framework/issues) to report bugs
 - Include a clear description and minimal reproducible example
 - Specify your Python version and operating system
 
 ### Suggesting Features
 
-- Open a [Discussion](https://github.com/entrain-institute/entrain-framework/discussions) first
+- Open a [Discussion](https://github.com/currentlycurrently/entrain-framework/discussions) first
 - Describe the use case and potential implementation
 - Reference relevant research papers if applicable
 
@@ -143,7 +143,7 @@ def compute_agreement_rate(messages: List[Message]) -> float:
 
 ## Questions?
 
-- Open a [Discussion](https://github.com/entrain-institute/entrain-framework/discussions)
+- Open a [Discussion](https://github.com/currentlycurrently/entrain-framework/discussions)
 - Check existing issues and discussions first
 - Provide context and examples
 
