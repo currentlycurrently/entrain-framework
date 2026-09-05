@@ -8,19 +8,15 @@ Entrain provides researchers and developers with tools to analyze patterns in hu
 
 ## Features
 
-- Parse exports from ChatGPT, Claude, and other AI platforms
+- Parse conversation exports from ChatGPT and Claude
 - Calculate interaction metrics (response ratios, agreement rates)
-- Track linguistic style evolution
+- Track linguistic style similarity
 - Perform longitudinal analysis across conversation histories
-- Generate research-ready visualizations and reports
+- Generate analysis reports
 
 ## Installation
 
-```bash
-pip install entrain-framework
-```
-
-Or install from source:
+Install from source:
 
 ```bash
 git clone https://github.com/currentlycurrently/entrain-framework.git
@@ -39,7 +35,7 @@ corpus = parser.parse("conversations.json")
 
 # Analyze patterns
 analyzer = ConversationAnalyzer()
-report = analyzer.analyze(corpus)
+report = analyzer.analyze_corpus(corpus)
 
 print(f"Agreement rate: {report.agreement_rate:.2%}")
 print(f"Average response ratio: {report.sr_ratio:.2f}")
@@ -74,28 +70,31 @@ This framework has been designed for studies examining:
 ## Example Analysis
 
 ```python
-from entrain import ChatGPTParser, MetricsCalculator
+from entrain import ChatGPTParser, ConversationAnalyzer
 import matplotlib.pyplot as plt
 
 # Load and parse conversation history
 parser = ChatGPTParser()
-corpus = parser.parse("my_conversations.json")
+corpus = parser.parse("conversations.json")
 
-# Calculate metrics over time
-calculator = MetricsCalculator()
-timeline = calculator.calculate_timeline(corpus)
+# Calculate metrics over time (grouped by month)
+analyzer = ConversationAnalyzer()
+timeline = analyzer.analyze_timeline(corpus)
 
 # Visualize agreement patterns
-plt.plot(timeline.dates, timeline.agreement_rates)
-plt.xlabel('Date')
-plt.ylabel('Agreement Rate')
-plt.title('AI Agreement Patterns Over Time')
-plt.show()
+if timeline:
+    plt.plot(timeline.dates, timeline.agreement_rates)
+    plt.xlabel('Date')
+    plt.ylabel('Agreement Rate')
+    plt.title('AI Agreement Patterns Over Time')
+    plt.show()
 ```
+
+(Requires `matplotlib`, which is not a dependency of this package.)
 
 ## Contributing
 
-We welcome contributions from the research community. Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+This is currently a solo project, and contributions are welcome. Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 Areas of particular interest:
 - Additional parser implementations for new platforms
@@ -108,10 +107,10 @@ Areas of particular interest:
 If you use this framework in your research, please cite:
 
 ```bibtex
-@software{entrain2025,
+@software{entrain2026,
   title = {Entrain: A Framework for Human-AI Conversation Analysis},
-  author = {Entrain Framework Contributors},
-  year = {2025},
+  author = {Yatsuk, Chuck},
+  year = {2026},
   url = {https://github.com/currentlycurrently/entrain-framework}
 }
 ```
@@ -122,9 +121,4 @@ MIT License - See [LICENSE](LICENSE) file for details.
 
 ## Contact
 
-- GitHub Issues: [Report bugs or request features](https://github.com/currentlycurrently/entrain-framework/issues)
-- Discussions: [Join the community](https://github.com/currentlycurrently/entrain-framework/discussions)
-
-## Acknowledgments
-
-This framework was developed to support open research in human-AI interaction. We thank all contributors and the research community for their valuable feedback and contributions.
+- GitHub Issues: [Report bugs, request features, or ask questions](https://github.com/currentlycurrently/entrain-framework/issues)

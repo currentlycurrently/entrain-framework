@@ -1,6 +1,6 @@
 # Contributing to Entrain Framework
 
-We welcome contributions from the research and developer community! This document provides guidelines for contributing to the Entrain Framework.
+Entrain is a solo project, and contributions from the research and developer community are welcome. This document provides guidelines for contributing to the Entrain Framework.
 
 ## How to Contribute
 
@@ -12,7 +12,7 @@ We welcome contributions from the research and developer community! This documen
 
 ### Suggesting Features
 
-- Open a [Discussion](https://github.com/currentlycurrently/entrain-framework/discussions) first
+- Open an [Issue](https://github.com/currentlycurrently/entrain-framework/issues) first
 - Describe the use case and potential implementation
 - Reference relevant research papers if applicable
 
@@ -33,15 +33,16 @@ git clone https://github.com/your-username/entrain-framework.git
 cd entrain-framework
 
 # Install in development mode
-pip install -e ".[dev]"
+pip install -e .
 
-# Run tests
+# Run tests (the suite is currently minimal)
+pip install pytest
 pytest tests/
 ```
 
 ## Areas of Interest
 
-We particularly welcome contributions in these areas:
+Contributions are particularly welcome in these areas:
 
 ### Parser Implementations
 - Support for new AI platforms
@@ -119,8 +120,8 @@ def compute_agreement_rate(messages: List[Message]) -> float:
     Compute agreement rate in conversation.
 
     Based on findings from:
-    - Smith et al. (2023): "Agreement Patterns in Human Dialogue"
-    - Baseline: 0.42 for human-human conversation
+    - Author et al. (Year): "Paper title"
+    - Baseline: <value> from the cited literature
 
     Returns:
         Agreement rate between 0.0 and 1.0
@@ -143,8 +144,8 @@ def compute_agreement_rate(messages: List[Message]) -> float:
 
 ## Questions?
 
-- Open a [Discussion](https://github.com/currentlycurrently/entrain-framework/discussions)
-- Check existing issues and discussions first
+- Open an [Issue](https://github.com/currentlycurrently/entrain-framework/issues)
+- Check existing issues first
 - Provide context and examples
 
 Thank you for contributing to open research in human-AI interaction!

@@ -81,7 +81,7 @@ class ParserRegistry:
         """Register a parser instance."""
         self._parsers.append(parser)
 
-    def find_parser(self, path: Path) -> Optional[BaseParser]:
+    def find_parser(self, path: Path | str) -> Optional[BaseParser]:
         """
         Find a parser that can handle the given file.
 
@@ -91,12 +91,13 @@ class ParserRegistry:
         Returns:
             Parser instance that can handle this file, or None if no match
         """
+        path = Path(path)
         for parser in self._parsers:
             if parser.can_parse(path):
                 return parser
         return None
 
-    def parse_auto(self, path: Path) -> 'Corpus':
+    def parse_auto(self, path: Path | str) -> 'Corpus':
         """
         Auto-detect format and parse.
 
@@ -109,6 +110,7 @@ class ParserRegistry:
         Raises:
             ValueError: If no parser can handle this format
         """
+        path = Path(path)
         parser = self.find_parser(path)
         if parser is None:
             raise ValueError(

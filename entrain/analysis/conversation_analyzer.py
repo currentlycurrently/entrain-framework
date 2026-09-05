@@ -84,7 +84,7 @@ class ConversationAnalyzer(BaseAnalyzer):
         report_metrics['agreement_rate'] = MetricResult(
             name='agreement_rate',
             value=aggregated.get('agreement_rate', 0.0),
-            baseline=0.42,  # Research baseline for human-human
+            baseline=0.42,  # Built-in comparison default
             unit='proportion',
             description='Proportion of messages expressing agreement'
         )

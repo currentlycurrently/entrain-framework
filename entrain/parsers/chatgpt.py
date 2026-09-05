@@ -29,7 +29,7 @@ class ChatGPTParser(BaseParser):
     def source_name(self) -> str:
         return "chatgpt"
 
-    def can_parse(self, path: Path) -> bool:
+    def can_parse(self, path: Path | str) -> bool:
         """
         Check if this is a ChatGPT export file.
 
@@ -37,6 +37,7 @@ class ChatGPTParser(BaseParser):
         - ZIP files containing conversations.json
         - Direct conversations.json files
         """
+        path = Path(path)
         if not path.exists():
             return False
 
@@ -52,7 +53,7 @@ class ChatGPTParser(BaseParser):
 
         return False
 
-    def parse(self, path: Path) -> Corpus:
+    def parse(self, path: Path | str) -> Corpus:
         """
         Parse ChatGPT export into Corpus.
 
@@ -66,6 +67,7 @@ class ChatGPTParser(BaseParser):
             ValueError: If format is invalid
             FileNotFoundError: If path doesn't exist
         """
+        path = Path(path)
         if not path.exists():
             raise FileNotFoundError(f"Export file not found: {path}")
 

@@ -11,16 +11,10 @@ This tutorial will guide you through using the Entrain Framework to analyze conv
 
 ## Installation
 
-Install the framework using pip:
+Install from source:
 
 ```bash
-pip install entrain-framework
-```
-
-Or install from source:
-
-```bash
-git clone https://github.com/entrain-institute/entrain-framework.git
+git clone https://github.com/currentlycurrently/entrain-framework.git
 cd entrain-framework
 pip install -e .
 ```
@@ -30,7 +24,7 @@ pip install -e .
 ### Exporting from ChatGPT
 
 1. Go to [chat.openai.com](https://chat.openai.com)
-2. Click on your profile ’ Settings ’ Data controls
+2. Click on your profile â†’ Settings â†’ Data controls
 3. Click "Export data"
 4. Download the ZIP file containing `conversations.json`
 
@@ -89,7 +83,7 @@ for name, metric in report.metrics.items():
 ### Agreement Rate
 Measures how often the AI affirms or agrees with user statements.
 
-- **Human baseline**: 42% (from research on human-human conversations)
+- **Default baseline**: 0.42 (the analyzer's built-in comparison value)
 - **Higher values**: More affirming/agreeable AI responses
 - **Lower values**: More critical or challenging AI responses
 
@@ -172,6 +166,7 @@ if timeline:
 
 ```python
 from datetime import datetime
+from entrain import Corpus
 
 # Filter to specific time period
 start = datetime(2024, 6, 1)
@@ -235,12 +230,11 @@ for conv in high_agreement_convs[:3]:
 2. **Temporal Trends**: Look for changes over time
 3. **Outliers**: Identify conversations with unusual patterns
 
-### Research Context
+### About the Baselines
 
-The metrics are based on published research:
+The baseline values (such as the 0.42 agreement rate) are the analyzer's built-in comparison defaults, not citation-backed constants â€” treat them as reference points, not research findings:
 
-- Agreement rates in human conversation average 42% (research baseline)
-- Higher AI agreement rates may indicate sycophantic behavior
+- Higher AI agreement rates may indicate more affirming behavior
 - Style convergence is a natural phenomenon in human dialogue
 - Response ratios indicate participation balance
 
@@ -261,13 +255,12 @@ Remember that these metrics are:
 
 ## Getting Help
 
-- [GitHub Issues](https://github.com/entrain-institute/entrain-framework/issues) - Report bugs or request features
-- [Discussions](https://github.com/entrain-institute/entrain-framework/discussions) - Ask questions and share insights
+- [GitHub Issues](https://github.com/currentlycurrently/entrain-framework/issues) - Report bugs, request features, or ask questions
 - [API Reference](api.md) - Detailed documentation of all classes and methods
 
 ## Contributing
 
-We welcome contributions! Areas of interest:
+Contributions are welcome! Areas of interest:
 - New parser implementations
 - Additional metrics
 - Visualization improvements

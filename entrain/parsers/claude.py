@@ -28,12 +28,13 @@ class ClaudeParser(BaseParser):
     def source_name(self) -> str:
         return "claude"
 
-    def can_parse(self, path: Path) -> bool:
+    def can_parse(self, path: Path | str) -> bool:
         """
         Check if this is a Claude export file.
 
         Accepts JSON files with Claude conversation structure.
         """
+        path = Path(path)
         if not path.exists():
             return False
 
@@ -89,6 +90,7 @@ class ClaudeParser(BaseParser):
             ValueError: If format is invalid
             FileNotFoundError: If path doesn't exist
         """
+        path = Path(path)
         if not path.exists():
             raise FileNotFoundError(f"Export file not found: {path}")
 

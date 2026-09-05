@@ -5,18 +5,18 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "entrain-framework"
 version = "0.3.0"
-description = "Reference implementation of the Entrain Framework for measuring AI cognitive influence"
+description = "Python framework for analyzing human-AI conversation dynamics"
 readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "MIT"}
 authors = [
-    {name = "Entrain Institute", email = "contact@entrain.institute"}
+    {name = "Chuck Yatsuk"}
 ]
 keywords = [
-    "ai-safety",
-    "cognitive-influence",
     "human-ai-interaction",
-    "research-framework"
+    "conversation-analysis",
+    "nlp",
+    "research-tools"
 ]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -29,15 +29,12 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Artificial Intelligence"
 ]
 
-dependencies = [
-    "nltk>=3.8",
-]
+dependencies = []
 
 [project.urls]
-Homepage = "https://entrain.institute"
-Documentation = "https://github.com/entrain-institute/entrain-framework"
-Repository = "https://github.com/entrain-institute/entrain-framework"
-"Bug Tracker" = "https://github.com/entrain-institute/entrain-framework/issues"
+Homepage = "https://github.com/currentlycurrently/entrain-framework"
+Repository = "https://github.com/currentlycurrently/entrain-framework"
+"Bug Tracker" = "https://github.com/currentlycurrently/entrain-framework/issues"
 
 [tool.setuptools.packages.find]
 where = ["."]

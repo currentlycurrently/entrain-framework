@@ -15,7 +15,7 @@ corpus = parser.parse("conversations.json")
 
 # Analyze patterns
 analyzer = ConversationAnalyzer()
-report = analyzer.analyze(corpus)
+report = analyzer.analyze_corpus(corpus)
 ```
 
 ## Core Classes
@@ -117,7 +117,7 @@ Analyzer for computing conversation metrics.
 
 **Computed Metrics:**
 - **Agreement Rate**: How often the AI affirms user statements
-  - Baseline: 0.42 (human-human conversations)
+  - Baseline: 0.42 (built-in comparison default)
 - **Response Ratio**: Balance between user and assistant messages
   - Baseline: 1.0 (equal participation)
 - **Style Similarity**: Linguistic convergence between participants
@@ -200,6 +200,7 @@ if timeline:
 ```python
 # Analyze specific time period
 from datetime import datetime
+from entrain import Corpus
 
 start = datetime(2024, 1, 1)
 end = datetime(2024, 12, 31)
